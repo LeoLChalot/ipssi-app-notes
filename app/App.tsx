@@ -27,10 +27,7 @@ export default function App() {
 
   const fetchNotes = async () => {
     try {
-      const { data, error } = await supabase
-      .from('notes')
-      .select('*')
-      .order('created_at', { ascending: false });
+      const { data, error } = await supabase.from('notes').select();
       if (error) throw error;
       setNotes(data);
     } catch (error) {
